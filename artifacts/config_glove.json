@@ -1,0 +1,19 @@
+{
+  "embed_dim": 100,
+  "hidden_dim": 64,
+  "num_layers": 1,
+  "dropout": 0.4,
+  "lr": 0.001,
+  "batch_size": 128,
+  "max_len": 150,
+  "vocab_size": 20000,
+  "min_freq": 2,
+  "max_epochs": 8,
+  "patience": 2,
+  "weight_decay": 0.0,
+  "use_glove": true,
+  "seed": 42,
+  "vocab_size_final": 18937,
+  "arch": "lstm",
+  "run_name": "glove"
+}
