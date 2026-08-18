@@ -1,5 +1,6 @@
 """Evaluate a trained model on a chosen split. Prints full metric suite."""
 import os, json, argparse
+from pathlib import Path
 import numpy as np, pandas as pd, torch
 from torch.utils.data import DataLoader
 from sklearn.metrics import (accuracy_score, precision_score, recall_score,
@@ -9,8 +10,11 @@ from tokenizer import Vocab
 from dataset import ReviewDataset, collate_pad
 from model import BiLSTMClassifier, BiLSTMMaxPool
 
-ART = "/home/claude/sentiment/artifacts"
-DATA = "/home/claude/sentiment/data"
+# [Shazid contribution] Resolve project folders relative to this file so the
+# evaluator works after another group member or the marker unzips the project.
+ROOT = Path(__file__).resolve().parents[1]
+ART = Path(os.environ.get("ART_DIR", ROOT / "artifacts"))
+DATA = Path(os.environ.get("DATA_DIR", ROOT / "data"))
 
 
 def load_model(cfg, vocab, arch, path):
@@ -58,11 +62,13 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="val")
     ap.add_argument("--arch", default="lstm", choices=["lstm", "maxpool"])
-    ap.add_argument("--model_path", default=f"{ART}/model.pt")
+    ap.add_argument("--run_name", default="glove")
+    ap.add_argument("--model_path", default=None)
     a = ap.parse_args()
-    cfg = json.load(open(f"{ART}/config.json"))
-    vocab = Vocab.load(f"{ART}/vocab.json")
-    df = pd.read_csv(f"{DATA}/{a.split}.csv")
-    model = load_model(cfg, vocab, a.arch, a.model_path)
+    cfg = json.load(open(ART / f"config_{a.run_name}.json"))
+    vocab = Vocab.load(ART / "vocab.json")
+    df = pd.read_csv(DATA / f"{a.split}.csv")
+    model_path = a.model_path or ART / f"model_{a.run_name}.pt"
+    model = load_model(cfg, vocab, a.arch, model_path)
     p, y = predict(model, df, vocab, cfg["max_len"])
     report(y, p, f"{a.arch} on {a.split} ({len(df)} rows)")
