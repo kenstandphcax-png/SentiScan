@@ -1,0 +1,71 @@
+{
+  "purpose": "Identify performance gaps rather than assuming aggregate accuracy is uniform.",
+  "split": "test",
+  "model": "glove",
+  "overall": {
+    "rows": 1178,
+    "accuracy": 0.7394,
+    "f1": 0.7409,
+    "roc_auc": 0.8232,
+    "mean_confidence": 0.8001
+  },
+  "by_category": {
+    "books": {
+      "rows": 306,
+      "accuracy": 0.719,
+      "f1": 0.7329,
+      "roc_auc": 0.7926,
+      "mean_confidence": 0.7918
+    },
+    "dvd": {
+      "rows": 271,
+      "accuracy": 0.6974,
+      "f1": 0.6894,
+      "roc_auc": 0.7842,
+      "mean_confidence": 0.7803
+    },
+    "electronics": {
+      "rows": 284,
+      "accuracy": 0.7535,
+      "f1": 0.7552,
+      "roc_auc": 0.8226,
+      "mean_confidence": 0.8014
+    },
+    "kitchen__housewares": {
+      "rows": 317,
+      "accuracy": 0.7823,
+      "f1": 0.7796,
+      "roc_auc": 0.8805,
+      "mean_confidence": 0.8237
+    }
+  },
+  "by_review_length": {
+    "short (2-25)": {
+      "rows": 101,
+      "accuracy": 0.8416,
+      "f1": 0.8644,
+      "roc_auc": 0.9091,
+      "mean_confidence": 0.8166
+    },
+    "medium (26-100)": {
+      "rows": 541,
+      "accuracy": 0.7726,
+      "f1": 0.78,
+      "roc_auc": 0.8623,
+      "mean_confidence": 0.8206
+    },
+    "long (101+)": {
+      "rows": 536,
+      "accuracy": 0.6866,
+      "f1": 0.6693,
+      "roc_auc": 0.7609,
+      "mean_confidence": 0.7762
+    }
+  },
+  "limitations": [
+    "Dataset labels come from star ratings, so text and label can disagree.",
+    "The binary model has no neutral or mixed-sentiment class.",
+    "Category and length checks do not establish demographic fairness because the dataset contains no demographic attributes.",
+    "Confidence is not a guarantee of correctness and has not been calibrated."
+  ]
+}
